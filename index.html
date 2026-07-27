@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> RICO</title>
+  <link href="https://fonts.cdnfonts.com/css/bring-race" rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #FFD700;
+      --gold2: #FFA500;
+      --white: #ffffff;
+    }
+
+    body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: #000;
+      font-family: 'Bring Race', sans-serif;
+    }
+
+    #intro {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: introFade 0.6s ease forwards 3s;
+    }
+
+    @keyframes introFade {
+      to {
+        opacity: 0;
+        pointer-events: none;
+      }
+    }
+
+    #intro-text {
+      font-family: 'Bring Race', sans-serif;
+      font-size: clamp(3rem, 10vw, 7rem);
+      color: #000;
+      text-shadow: 0 0 0px #000;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      animation: textReveal 0.8s ease forwards 0.3s,
+        textGold 0.9s ease forwards 2.1s;
+      opacity: 0;
+    }
+
+    @keyframes textReveal {
+      from {
+        opacity: 0;
+        transform: scale(0.85);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+        color: #000;
+      }
+    }
+
+    @keyframes textGold {
+      0% {
+        color: #000;
+        text-shadow: none;
+      }
+
+      40% {
+        color: var(--gold);
+        text-shadow: 0 0 30px #FFD700, 0 0 80px #FFA50088;
+      }
+
+      100% {
+        color: var(--gold);
+        text-shadow: 0 0 60px #FFD700, 0 0 140px #FFA500aa;
+        letter-spacing: 0.2em;
+      }
+    }
+
+    #video-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 1s ease 0.4s;
+    }
+
+    #video-bg.show {
+      opacity: 1;
+    }
+
+    #video-bg iframe {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 177.78vh;
+      height: 100vh;
+      min-width: 100vw;
+      min-height: 56.25vw;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      border: none;
+    }
+
+    #video-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(to bottom,
+          rgba(0, 0, 0, 0.45) 0%,
+          rgba(0, 0, 0, 0.25) 50%,
+          rgba(0, 0, 0, 0.55) 100%);
+    }
+
+    #main-text {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1.2s ease 0.6s, transform 1.2s ease 0.6s;
+    }
+
+    #main-text.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #main-title {
+      font-family: 'Bring Race', sans-serif;
+      font-size: clamp(3.5rem, 12vw, 9rem);
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      text-shadow: 0 0 40px rgba(255, 255, 255, 0.6), 0 4px 20px rgba(0, 0, 0, 0.8);
+      line-height: 1;
+      text-align: center;
+      animation: pulseTitle 4s ease-in-out infinite 2s;
+    }
+
+    @keyframes pulseTitle {
+
+      0%,
+      100% {
+        text-shadow: 0 0 40px rgba(255, 255, 255, 0.6), 0 4px 20px rgba(0, 0, 0, 0.8);
+      }
+
+      50% {
+        text-shadow: 0 0 80px rgba(255, 215, 0, 0.8), 0 4px 30px rgba(0, 0, 0, 0.9);
+      }
+    }
+
+    #main-subtitle {
+      font-family: 'Bring Race', sans-serif;
+      font-size: clamp(1rem, 3.5vw, 2.2rem);
+      color: rgba(255, 255, 255, 0.82);
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+      text-align: center;
+    }
+
+    #main-line {
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      transition: width 1.4s ease 1.2s;
+    }
+
+    #main-text.show #main-line {
+      width: min(600px, 80vw);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="intro">
+    <span id="intro-text">RICOHUB</span>
+  </div>
+
+ <div id="video-bg">
+  <video id="bg-video" autoplay muted loop playsinline>
+    <source src="video.mp4" type="video/mp4">
+  </video>
+</div>
+
+  <div id="video-overlay"></div>
+
+  <div id="main-text">
+    <h1 id="main-title"> RICO HUB </h1>
+    <div id="main-line"></div>
+    <p id="main-subtitle"> DISCORD.GG/RICOHUB </p>
+  </div>
+
+  <div id="sound-btn" style="
+    position:fixed; bottom:30px; right:30px; z-index:200;
+    background:rgba(0,0,0,0.8); border:2px solid #FFD700;
+    color:#FFD700; font-family:'Bring Race',sans-serif;
+    font-size:1rem; letter-spacing:0.15em;
+    padding:12px 28px; cursor:pointer; border-radius:4px;
+    display:none;"></div>
+
+  <script>
+    var tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+
+    var player;
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('yt-iframe', {
+        events: {
+          'onReady': onPlayerReady
+        }
+      });
+    }
+
+    function onPlayerReady(event) {
+      event.target.mute();
+      event.target.playVideo();
+      setTimeout(showSoundBtn, 1000);
+    }
+
+    function showSoundBtn() {
+      document.getElementById('sound-btn').style.display = 'block';
+    }
+
+    function unmute() {
+      if (player) {
+        player.unMute();
+        player.setVolume(100);
+      }
+      document.getElementById('sound-btn').style.display = 'none';
+    }
+
+    document.getElementById('sound-btn').addEventListener('click', unmute);
+
+    document.addEventListener('click', function unlock() {
+      unmute();
+      document.removeEventListener('click', unlock);
+    }, { once: true });
+
+    setTimeout(() => {
+      document.getElementById('video-bg').classList.add('show');
+      document.getElementById('main-text').classList.add('show');
+    }, 3600);
+  </script>
+</body>
+
+</html>
